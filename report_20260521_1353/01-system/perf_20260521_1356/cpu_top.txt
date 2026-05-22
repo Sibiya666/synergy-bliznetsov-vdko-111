@@ -1,0 +1,50 @@
+top - 13:56:21 up  4:23,  1 user,  load average: 1,10, 0,72, 0,60
+Tasks: 236 total,   1 running, 235 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 72,7 us, 18,2 sy,  0,0 ni,  9,1 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st
+MiB Mem :   3916,4 total,    182,6 free,   2501,2 used,   1232,6 buff/cache
+MiB Swap:   3390,0 total,   2741,4 free,    648,6 used.   1016,3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2704 sibiya    20   0 4791540 421412 107976 S  76,5  10,5  19:25.62 gnome-s+
+  31672 sibiya    20   0 1396,9g 339376 113536 S  29,4   8,5   0:46.78 code
+  31718 sibiya    20   0   48,4g 117688  92624 S  23,5   2,9   0:50.17 code
+  32922 sibiya    20   0 1392,0g 202820  86772 S  11,8   5,1   1:45.82 code
+     17 root      20   0       0      0      0 I   5,9   0,0   0:08.77 rcu_pre+
+   2983 sibiya    20   0  250948  49404  37120 S   5,9   1,2   0:39.34 Xwayland
+  30589 root      20   0       0      0      0 I   5,9   0,0   0:07.12 kworker+
+  31583 sibiya    20   0 1393,8g 133136  70956 S   5,9   3,3   0:20.52 code
+      1 root      20   0  168004  11356   6936 S   0,0   0,3   0:14.50 systemd
+      2 root      20   0       0      0      0 S   0,0   0,0   0:00.00 kthreadd
+      3 root      20   0       0      0      0 S   0,0   0,0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     12 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     13 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+
+     14 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+
+     15 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+
+     16 root      20   0       0      0      0 S   0,0   0,0   0:00.96 ksoftir+
+     18 root      rt   0       0      0      0 S   0,0   0,0   0:00.09 migrati+
+     19 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 idle_in+
+     20 root      20   0       0      0      0 S   0,0   0,0   0:00.00 cpuhp/0
+     21 root      20   0       0      0      0 S   0,0   0,0   0:00.00 cpuhp/1
+     22 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 idle_in+
+     23 root      rt   0       0      0      0 S   0,0   0,0   0:00.25 migrati+
+     24 root      20   0       0      0      0 S   0,0   0,0   0:01.14 ksoftir+
+     26 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     27 root      20   0       0      0      0 S   0,0   0,0   0:00.00 kdevtmp+
+     28 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     29 root      20   0       0      0      0 S   0,0   0,0   0:00.00 kauditd
+     30 root      20   0       0      0      0 S   0,0   0,0   0:00.01 khungta+
+     33 root      20   0       0      0      0 S   0,0   0,0   0:00.00 oom_rea+
+     34 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     35 root      20   0       0      0      0 S   0,0   0,0   0:02.49 kcompac+
+     36 root      25   5       0      0      0 S   0,0   0,0   0:00.00 ksmd
+     38 root      39  19       0      0      0 S   0,0   0,0   0:00.00 khugepa+
+     39 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     40 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     41 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     42 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 irq/9-a+
+     43 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+     44 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+

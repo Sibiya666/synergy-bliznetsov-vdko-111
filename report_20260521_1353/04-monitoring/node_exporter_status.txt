@@ -1,0 +1,9 @@
+* node_exporter.service - Prometheus Node Exporter
+     Loaded: loaded (/etc/systemd/system/node_exporter.service; enabled; vendor preset: enabled)
+     Active: active (running) since Thu 2026-05-21 10:17:11 MSK; 3h 39min ago
+   Main PID: 12290 (node_exporter)
+      Tasks: 4 (limit: 4598)
+     Memory: 5.9M
+        CPU: 295ms
+     CGroup: /system.slice/node_exporter.service
+             `-12290 /usr/local/bin/node_exporter --collector.systemd --collector.processes --web.listen-address=:9100

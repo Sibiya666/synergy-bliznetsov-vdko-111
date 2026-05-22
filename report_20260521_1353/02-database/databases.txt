@@ -1,0 +1,11 @@
+                                                                 List of databases
+    Name     |  Owner   | Encoding | Collate |  Ctype  |   Access privileges   |  Size   | Tablespace |                Description                 
+-------------+----------+----------+---------+---------+-----------------------+---------+------------+--------------------------------------------
+ corpdata_10 | postgres | UTF8     | C.UTF-8 | C.UTF-8 |                       | 8715 kB | pg_default | 
+ postgres    | postgres | LATIN1   | en_US   | en_US   |                       | 8579 kB | pg_default | default administrative connection database
+ template0   | postgres | LATIN1   | en_US   | en_US   | =c/postgres          +| 8425 kB | pg_default | unmodifiable empty database
+             |          |          |         |         | postgres=CTc/postgres |         |            | 
+ template1   | postgres | LATIN1   | en_US   | en_US   | =c/postgres          +| 8579 kB | pg_default | default template for new databases
+             |          |          |         |         | postgres=CTc/postgres |         |            | 
+(4 rows)
+

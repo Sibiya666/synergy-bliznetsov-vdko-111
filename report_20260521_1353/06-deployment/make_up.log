@@ -1,0 +1,196 @@
+make: Entering directory '/home/sibiya/practika/VKIP.PP.PM.02-projectWork'
+ansible-playbook -i inventories/stand/hosts.ini playbooks/site.yml
+[WARNING]: Collection community.general does not support Ansible version
+2.17.14
+
+PLAY [Полный сценарий развёртывания учебного стенда ПМ.02] *********************
+
+TASK [Show stand summary] ******************************************************
+ok: [localhost] => 
+    msg:
+    - 'Stand:  localhost (10.0.2.15)'
+    - 'OS:     Ubuntu 22.04'
+    - 'Engine: postgres, DB: corpdata_10, admin: postgres'
+    - 'LAN:    10.0.2.0/24'
+
+TASK [common : Update apt cache] ***********************************************
+ok: [localhost]
+
+TASK [common : Install base packages] ******************************************
+ok: [localhost]
+
+TASK [common : Set timezone] ***************************************************
+ok: [localhost]
+
+TASK [common : Ensure UTF-8 locale] ********************************************
+ok: [localhost]
+
+TASK [common : Create db admin user] *******************************************
+ok: [localhost]
+
+TASK [common : Ensure reports directory for db admin] **************************
+ok: [localhost]
+
+TASK [common : Set DB_HOME env var for db admin] *******************************
+ok: [localhost]
+
+TASK [network : Install ufw] ***************************************************
+ok: [localhost]
+
+TASK [network : Set ufw default inbound policy] ********************************
+ok: [localhost]
+
+TASK [network : Set ufw default outbound policy] *******************************
+ok: [localhost]
+
+TASK [network : Allow SSH from anywhere (учебный сценарий)] ********************
+ok: [localhost]
+
+TASK [network : Allow LAN ports] ***********************************************
+ok: [localhost] => (item=22/tcp (SSH))
+ok: [localhost] => (item=5432/tcp (PostgreSQL))
+ok: [localhost] => (item=9100/tcp (node_exporter))
+ok: [localhost] => (item=9090/tcp (Prometheus UI))
+
+TASK [network : Enable ufw] ****************************************************
+ok: [localhost]
+
+TASK [network : Apply sysctl hardening] ****************************************
+ok: [localhost] => (item=net.ipv4.ip_forward = 0)
+ok: [localhost] => (item=net.ipv4.conf.all.rp_filter = 1)
+ok: [localhost] => (item=net.ipv4.conf.default.rp_filter = 1)
+ok: [localhost] => (item=net.ipv4.icmp_echo_ignore_broadcasts = 1)
+ok: [localhost] => (item=net.ipv4.icmp_ignore_bogus_error_responses = 1)
+ok: [localhost] => (item=net.ipv4.tcp_syncookies = 1)
+ok: [localhost] => (item=net.ipv4.conf.all.accept_redirects = 0)
+ok: [localhost] => (item=net.ipv4.conf.default.accept_redirects = 0)
+ok: [localhost] => (item=net.ipv4.conf.all.send_redirects = 0)
+ok: [localhost] => (item=net.ipv4.conf.default.send_redirects = 0)
+changed: [localhost] => (item=net.ipv4.conf.all.log_martians = 1)
+ok: [localhost] => (item=kernel.dmesg_restrict = 1)
+ok: [localhost] => (item=kernel.kptr_restrict = 2)
+ok: [localhost] => (item=fs.suid_dumpable = 0)
+
+TASK [security : Install PAM modules for password quality] *********************
+ok: [localhost]
+
+TASK [security : Configure SSH — disallow root login] **************************
+ok: [localhost]
+
+TASK [security : Configure SSH — disallow empty passwords] *********************
+ok: [localhost]
+
+TASK [security : Enforce password aging in /etc/login.defs] ********************
+ok: [localhost] => (item={'key': 'PASS_MAX_DAYS', 'value': 90})
+ok: [localhost] => (item={'key': 'PASS_MIN_DAYS', 'value': 7})
+ok: [localhost] => (item={'key': 'PASS_WARN_AGE', 'value': 14})
+
+TASK [security : Apply password aging to existing app users] *******************
+ok: [localhost] => (item=postgres)
+
+TASK [postgres : Install PostgreSQL packages] **********************************
+ok: [localhost]
+
+TASK [postgres : Ensure PostgreSQL service is running and enabled] *************
+ok: [localhost]
+
+TASK [postgres : Ensure conf.d directory exists] *******************************
+ok: [localhost]
+
+TASK [postgres : Deploy tuning fragment] ***************************************
+ok: [localhost]
+
+TASK [postgres : Deploy pg_hba.conf] *******************************************
+ok: [localhost]
+
+TASK [postgres : Create application database] **********************************
+ok: [localhost]
+
+TASK [postgres : Create application users] *************************************
+ok: [localhost] => (item=None)
+ok: [localhost] => (item=None)
+ok: [localhost] => (item=None)
+ok: [localhost] => (item=None)
+ok: [localhost] => (item=None)
+ok: [localhost]
+
+TASK [postgres : Create clients table] *****************************************
+changed: [localhost]
+
+TASK [postgres : Grant per-user privileges on clients] *************************
+ok: [localhost] => (item=client01 -> SELECT,INSERT)
+ok: [localhost] => (item=client02 -> SELECT,INSERT)
+ok: [localhost] => (item=client03 -> SELECT)
+ok: [localhost] => (item=client04 -> SELECT,UPDATE)
+ok: [localhost] => (item=client05 -> SELECT,DELETE)
+
+TASK [postgres : Allow USAGE on sequence to RW clients] ************************
+ok: [localhost] => (item=client01)
+ok: [localhost] => (item=client02)
+skipping: [localhost] => (item=client03) 
+ok: [localhost] => (item=client04)
+skipping: [localhost] => (item=client05) 
+
+TASK [postgres : Check if variant init_extra.sql exists] ***********************
+ok: [localhost]
+
+TASK [postgres : Apply variant-specific init_extra.sql] ************************
+changed: [localhost]
+
+TASK [mysql : Install MySQL packages] ******************************************
+skipping: [localhost]
+
+TASK [mysql : Ensure MySQL service is running and enabled] *********************
+skipping: [localhost]
+
+TASK [mysql : Deploy tuning fragment] ******************************************
+skipping: [localhost]
+
+TASK [mysql : Create application database] *************************************
+skipping: [localhost]
+
+TASK [mysql : Create application users (subnet-bound)] *************************
+skipping: [localhost] => (item=None) 
+skipping: [localhost] => (item=None) 
+skipping: [localhost] => (item=None) 
+skipping: [localhost] => (item=None) 
+skipping: [localhost] => (item=None) 
+skipping: [localhost]
+
+TASK [mysql : Create clients table] ********************************************
+skipping: [localhost]
+
+TASK [monitoring : Ensure node_exporter system user exists] ********************
+ok: [localhost]
+
+TASK [monitoring : Check if node_exporter binary exists] ***********************
+ok: [localhost]
+
+TASK [monitoring : Download and unpack node_exporter] **************************
+skipping: [localhost]
+
+TASK [monitoring : Install node_exporter binary] *******************************
+skipping: [localhost]
+
+TASK [monitoring : Install node_exporter service unit] *************************
+ok: [localhost]
+
+TASK [monitoring : Enable and start node_exporter] *****************************
+ok: [localhost]
+
+TASK [monitoring : Install Prometheus (optional)] ******************************
+skipping: [localhost]
+
+TASK [monitoring : Deploy prometheus.yml] **************************************
+skipping: [localhost]
+
+TASK [monitoring : Ensure Prometheus is running] *******************************
+skipping: [localhost]
+
+RUNNING HANDLER [network : reload sysctl] **************************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=37   changed=3    unreachable=0    failed=0    skipped=11   rescued=0    ignored=0   
+
+make: Leaving directory '/home/sibiya/practika/VKIP.PP.PM.02-projectWork'

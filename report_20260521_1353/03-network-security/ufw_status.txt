@@ -1,0 +1,25 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                   # SSH
+22/tcp                     ALLOW IN    10.0.2.0/24                # SSH
+5432/tcp                   ALLOW IN    10.0.2.0/24                # PostgreSQL
+9100/tcp                   ALLOW IN    10.0.2.0/24                # node_exporter
+9090/tcp                   ALLOW IN    10.0.2.0/24                # Prometheus UI
+22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH
+
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                   # SSH
+[ 2] 22/tcp                     ALLOW IN    10.0.2.0/24                # SSH
+[ 3] 5432/tcp                   ALLOW IN    10.0.2.0/24                # PostgreSQL
+[ 4] 9100/tcp                   ALLOW IN    10.0.2.0/24                # node_exporter
+[ 5] 9090/tcp                   ALLOW IN    10.0.2.0/24                # Prometheus UI
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH
+

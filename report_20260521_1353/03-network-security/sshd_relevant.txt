@@ -1,0 +1,2 @@
+/etc/ssh/sshd_config:PermitRootLogin no
+/etc/ssh/sshd_config:PermitEmptyPasswords no

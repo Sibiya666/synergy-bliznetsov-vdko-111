@@ -1,0 +1,12 @@
+                                                                    Table "public.applications"
+   Column    |            Type             | Collation | Nullable |                 Default                  | Storage  | Compression | Stats target | Description 
+-------------+-----------------------------+-----------+----------+------------------------------------------+----------+-------------+--------------+-------------
+ id          | integer                     |           | not null | nextval('applications_id_seq'::regclass) | plain    |             |              | 
+ applicant   | character varying(200)      |           | not null |                                          | extended |             |              | 
+ service     | character varying(150)      |           | not null |                                          | extended |             |              | 
+ status      | character varying(30)       |           | not null | 'new'::character varying                 | extended |             |              | 
+ accepted_at | timestamp without time zone |           | not null | now()                                    | plain    |             |              | 
+Indexes:
+    "applications_pkey" PRIMARY KEY, btree (id)
+Access method: heap
+

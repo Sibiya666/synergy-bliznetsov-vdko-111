@@ -1,0 +1,11 @@
+                                    Access privileges
+ Schema |     Name     | Type  |     Access privileges     | Column privileges | Policies 
+--------+--------------+-------+---------------------------+-------------------+----------
+ public | applications | table | postgres=arwdDxt/postgres+|                   | 
+        |              |       | client01=ar/postgres     +|                   | 
+        |              |       | client02=ar/postgres     +|                   | 
+        |              |       | client03=r/postgres      +|                   | 
+        |              |       | client04=rw/postgres     +|                   | 
+        |              |       | client05=rd/postgres      |                   | 
+(1 row)
+

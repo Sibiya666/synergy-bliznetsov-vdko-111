@@ -1,0 +1,38 @@
+---
+# Переменные стенда — вариант 10 (МФЦ).
+# Ansible подхватывает этот файл, потому что inventory лежит в inventories/stand/.
+# Проектный group_vars/all.yml (в корне проекта) автоматически НЕ подхватывается
+# (Ansible ищет group_vars относительно inventory и playbook), поэтому
+# нужные переменные дублируются здесь.
+
+stand_id: "10"
+
+db_engine: "postgres"
+db_name: "corpdata_10"
+db_admin_user: "postgres"
+db_port: 5432
+
+# В системе уже стоит PostgreSQL 14 (из Ubuntu 22.04).
+# Перекрываем default postgres_version=16 из roles/postgres/defaults/main.yml.
+postgres_version: 14
+
+# 5 пользователей по матрице прав (init_extra.sql дополнит права на applications).
+db_clients:
+  - { name: "client01", password: "P@ss-word#1A", grants: "SELECT,INSERT" }
+  - { name: "client02", password: "P@ss-word#2B", grants: "SELECT,INSERT" }
+  - { name: "client03", password: "P@ss-word#3C", grants: "SELECT" }
+  - { name: "client04", password: "P@ss-word#4D", grants: "SELECT,UPDATE" }
+  - { name: "client05", password: "P@ss-word#5E", grants: "SELECT,DELETE" }
+
+# Дополнительный SQL варианта.
+# Оригинал лежит в inventories/stand/init_extra.sql, но psql применяется
+# от пользователя postgres, у которого нет прав читать /home/sibiya/.
+# Поэтому положили копию в /tmp (доступна и sibiya, и postgres).
+db_init_extra: "/tmp/init_extra_10.sql"
+
+# Открытые порты для роли network (ufw).
+firewall_allow_lan_ports:
+  - { port: 22,   proto: tcp, comment: "SSH" }
+  - { port: 5432, proto: tcp, comment: "PostgreSQL" }
+  - { port: 9100, proto: tcp, comment: "node_exporter" }
+  - { port: 9090, proto: tcp, comment: "Prometheus UI" }

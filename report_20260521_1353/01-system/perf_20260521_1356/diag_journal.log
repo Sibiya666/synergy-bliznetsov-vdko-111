@@ -1,0 +1,25 @@
+2026-05-21T09:33:18+0300 Praktikaubuntu systemd[2548]: Failed to start Application launched by gnome-session-binary.
+2026-05-21T09:33:18+0300 Praktikaubuntu systemd[2548]: Failed to start Application launched by gnome-session-binary.
+2026-05-21T09:33:33+0300 Praktikaubuntu pulseaudio[2557]: GetManagedObjects() failed: org.freedesktop.DBus.Error.TimedOut: Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)
+2026-05-21T09:33:37+0300 Praktikaubuntu systemd[2548]: Failed to start GNOME Terminal Server.
+2026-05-21T09:59:05+0300 Praktikaubuntu systemd[2548]: Failed to start GNOME Terminal Server.
+2026-05-21T10:00:28+0300 Praktikaubuntu pulseaudio[2557]: ALSA woke us up to write new data to the device, but there was actually nothing to write.
+2026-05-21T10:00:28+0300 Praktikaubuntu pulseaudio[2557]: Most likely this is a bug in the ALSA driver 'snd_intel8x0'. Please report this issue to the ALSA developers.
+2026-05-21T10:00:28+0300 Praktikaubuntu pulseaudio[2557]: We were woken up with POLLOUT set -- however a subsequent snd_pcm_avail() returned 0 or another value < min_avail.
+2026-05-21T10:42:14+0300 Praktikaubuntu sudo[16340]: pam_unix(sudo:auth): conversation failed
+2026-05-21T10:42:14+0300 Praktikaubuntu sudo[16340]: pam_unix(sudo:auth): auth could not identify password for [sibiya]
+2026-05-21T10:42:14+0300 Praktikaubuntu sudo[16340]:   sibiya : a password is required ; TTY=pts/2 ; PWD=/home/sibiya/VKIP.PP.PM.02-projectWork/playbooks ; USER=root ; COMMAND=/bin/sh -c 'echo BECOME-SUCCESS-ccvkergxcmgjvzaggbwqjaxaqdctggag ; /usr/bin/python3.10 /home/sibiya/.ansible/tmp/ansible-tmp-1779349333.8064048-16301-191263542060283/AnsiballZ_setup.py'
+2026-05-21T10:43:34+0300 Praktikaubuntu sudo[16575]: pam_unix(sudo:auth): conversation failed
+2026-05-21T10:43:34+0300 Praktikaubuntu sudo[16575]: pam_unix(sudo:auth): auth could not identify password for [sibiya]
+2026-05-21T10:43:34+0300 Praktikaubuntu sudo[16575]:   sibiya : a password is required ; TTY=pts/0 ; PWD=/home/sibiya/VKIP.PP.PM.02-projectWork/playbooks ; USER=root ; COMMAND=/bin/sh -c 'echo BECOME-SUCCESS-ihqftbtlrxhvjhtertzusxdztajhaari ; /usr/bin/python3.10 /home/sibiya/.ansible/tmp/ansible-tmp-1779349414.4772856-16536-74393712092162/AnsiballZ_setup.py'
+2026-05-21T13:19:35+0300 Praktikaubuntu systemd[2548]: Failed to start GNOME Terminal Server.
+2026-05-21T13:35:59+0300 Praktikaubuntu sudo[33681]: pam_unix(sudo:auth): conversation failed
+2026-05-21T13:35:59+0300 Praktikaubuntu sudo[33681]: pam_unix(sudo:auth): auth could not identify password for [sibiya]
+2026-05-21T13:35:59+0300 Praktikaubuntu sudo[33681]:   sibiya : a password is required ; PWD=/home/sibiya/practika ; USER=root ; COMMAND=/usr/sbin/ufw status
+2026-05-21T13:36:22+0300 Praktikaubuntu sudo[33691]: pam_unix(sudo:auth): conversation failed
+2026-05-21T13:36:22+0300 Praktikaubuntu sudo[33691]: pam_unix(sudo:auth): auth could not identify password for [sibiya]
+2026-05-21T13:36:22+0300 Praktikaubuntu sudo[33691]:   sibiya : a password is required ; PWD=/home/sibiya/practika ; USER=postgres ; COMMAND=/usr/bin/psql -c \\l
+2026-05-21T13:36:22+0300 Praktikaubuntu sudo[33693]: pam_unix(sudo:auth): conversation failed
+2026-05-21T13:36:22+0300 Praktikaubuntu sudo[33693]: pam_unix(sudo:auth): auth could not identify password for [sibiya]
+2026-05-21T13:36:22+0300 Praktikaubuntu sudo[33693]:   sibiya : a password is required ; PWD=/home/sibiya/practika ; USER=postgres ; COMMAND=/usr/bin/psql -c \\du
+2026-05-21T13:42:32+0300 Praktikaubuntu systemd[2548]: Failed to start GNOME Terminal Server.

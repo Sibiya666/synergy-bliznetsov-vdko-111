@@ -1,0 +1,73 @@
+make: Entering directory '/home/sibiya/practika/VKIP.PP.PM.02-projectWork'
+ansible-playbook -i inventories/stand/hosts.ini playbooks/smoke.yml
+
+PLAY [Пост-проверка стенда (smoke-test)] ***************************************
+
+TASK [Ensure expected services are running] ************************************
+ok: [localhost]
+
+TASK [PostgreSQL service is active] ********************************************
+ok: [localhost] => 
+    changed: false
+    msg: All assertions passed
+
+TASK [MySQL service is active] *************************************************
+skipping: [localhost]
+
+TASK [node_exporter service is active] *****************************************
+ok: [localhost] => 
+    changed: false
+    msg: All assertions passed
+
+TASK [Check listening ports] ***************************************************
+ok: [localhost]
+
+TASK [Show listening ports] ****************************************************
+ok: [localhost] => 
+    listen_out.stdout_lines:
+    - 'State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   '
+    - 'LISTEN 0      511        127.0.0.1:51884      0.0.0.0:*    users:(("code",pid=31734,fd=55))         '
+    - 'LISTEN 0      128        127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=660,fd=7))           '
+    - LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=433,fd=14))
+    - 'LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=12234,fd=3))          '
+    - 'LISTEN 0      244        127.0.0.1:5432       0.0.0.0:*    users:(("postgres",pid=15555,fd=5))      '
+    - 'LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=12234,fd=4))          '
+    - 'LISTEN 0      4096               *:9100             *:*    users:(("node_exporter",pid=12290,fd=3)) '
+    - 'LISTEN 0      128            [::1]:631           [::]:*    users:(("cupsd",pid=660,fd=6))           '
+
+TASK [ufw status (if installed)] ***********************************************
+ok: [localhost]
+
+TASK [Show ufw status] *********************************************************
+ok: [localhost] => 
+    ufw_out.stdout_lines:
+    - 'Status: active'
+    - 'Logging: on (low)'
+    - 'Default: deny (incoming), allow (outgoing), disabled (routed)'
+    - 'New profiles: skip'
+    - ''
+    - To                         Action      From
+    - --                         ------      ----
+    - '22/tcp                     ALLOW IN    Anywhere                   # SSH'
+    - '22/tcp                     ALLOW IN    10.0.2.0/24                # SSH'
+    - '5432/tcp                   ALLOW IN    10.0.2.0/24                # PostgreSQL'
+    - '9100/tcp                   ALLOW IN    10.0.2.0/24                # node_exporter'
+    - '9090/tcp                   ALLOW IN    10.0.2.0/24                # Prometheus
+        UI'
+    - '22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH'
+
+TASK [PostgreSQL — count clients] **********************************************
+ok: [localhost]
+
+TASK [Show PostgreSQL row count] ***********************************************
+ok: [localhost] => 
+    pg_count.query_result:
+    -   n: 0
+
+TASK [node_exporter metrics endpoint reachable] ********************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+make: Leaving directory '/home/sibiya/practika/VKIP.PP.PM.02-projectWork'

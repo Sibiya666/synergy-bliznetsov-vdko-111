@@ -1,0 +1,15 @@
+=== OS ===
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+=== Kernel ===
+6.8.0-117-generic
+=== Ansible ===
+ansible [core 2.17.14]
+  config file = None
+  configured module search path = ['/home/sibiya/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+=== PostgreSQL ===
+psql (PostgreSQL) 14.22 (Ubuntu 14.22-0ubuntu0.22.04.1)
+=== node_exporter ===
+node_exporter, version 1.8.2 (branch: HEAD, revision: f1e0e8360aa60b6cb5e5cc1560bed348fc2c1895)
+  build user:       root@03d440803209

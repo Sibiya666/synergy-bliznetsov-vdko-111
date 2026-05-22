@@ -1,0 +1,60 @@
+=== Test rights matrix for variant 10 (MFC) — 2026-05-21T13:59:02+03:00 ===
+
+Connection: psql -h 127.0.0.1 -U <client> -d corpdata_10 (scram-sha-256)
+
+--- client01 ---
+  client01  SELECT on clients      : OK
+  client01  INSERT on clients      : OK
+  client01  UPDATE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client01  DELETE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client01  SELECT on applications : OK
+  client01  INSERT on applications : OK
+  client01  UPDATE on applications : DENIED  (ERROR:  permission denied for table applications)
+  client01  DELETE on applications : DENIED  (ERROR:  permission denied for table applications)
+
+--- client02 ---
+  client02  SELECT on clients      : OK
+  client02  INSERT on clients      : OK
+  client02  UPDATE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client02  DELETE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client02  SELECT on applications : OK
+  client02  INSERT on applications : OK
+  client02  UPDATE on applications : DENIED  (ERROR:  permission denied for table applications)
+  client02  DELETE on applications : DENIED  (ERROR:  permission denied for table applications)
+
+--- client03 ---
+  client03  SELECT on clients      : OK
+  client03  INSERT on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client03  UPDATE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client03  DELETE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client03  SELECT on applications : OK
+  client03  INSERT on applications : DENIED  (ERROR:  permission denied for table applications)
+  client03  UPDATE on applications : DENIED  (ERROR:  permission denied for table applications)
+  client03  DELETE on applications : DENIED  (ERROR:  permission denied for table applications)
+
+--- client04 ---
+  client04  SELECT on clients      : OK
+  client04  INSERT on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client04  UPDATE on clients      : OK
+  client04  DELETE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client04  SELECT on applications : OK
+  client04  INSERT on applications : DENIED  (ERROR:  permission denied for table applications)
+  client04  UPDATE on applications : OK
+  client04  DELETE on applications : DENIED  (ERROR:  permission denied for table applications)
+
+--- client05 ---
+  client05  SELECT on clients      : OK
+  client05  INSERT on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client05  UPDATE on clients      : DENIED  (ERROR:  permission denied for table clients)
+  client05  DELETE on clients      : OK
+  client05  SELECT on applications : OK
+  client05  INSERT on applications : DENIED  (ERROR:  permission denied for table applications)
+  client05  UPDATE on applications : DENIED  (ERROR:  permission denied for table applications)
+  client05  DELETE on applications : OK
+
+=== Expected:
+  client01: SELECT, INSERT  → OK; UPDATE, DELETE → DENIED
+  client02: SELECT, INSERT  → OK; UPDATE, DELETE → DENIED
+  client03: SELECT          → OK; INSERT, UPDATE, DELETE → DENIED
+  client04: SELECT, UPDATE  → OK; INSERT, DELETE         → DENIED
+  client05: SELECT, DELETE  → OK; INSERT, UPDATE         → DENIED

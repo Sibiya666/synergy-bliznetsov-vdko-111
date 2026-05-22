@@ -1,0 +1,7 @@
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           392M  1,7M  390M   1% /run
+/dev/sda3        31G   16G   14G  53% /
+tmpfs           2,0G   62M  1,9G   4% /dev/shm
+tmpfs           5,0M  4,0K  5,0M   1% /run/lock
+/dev/sda2       512M  6,1M  506M   2% /boot/efi
+tmpfs           392M  2,5M  390M   1% /run/user/1000
